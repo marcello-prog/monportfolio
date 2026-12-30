@@ -38,7 +38,7 @@ export default function App() {
 
       <div className="p-5 md:px-[15%]">
         <Expérience />
-        <Projets />
+        <Projets language={language} />
       </div>
       <Contact language={language} />
       <div>

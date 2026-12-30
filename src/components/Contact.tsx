@@ -78,7 +78,7 @@ const Contact = ({ language }: { language: Language }) => {
             />
           </label>
 
-          <button type="submit" className="btn btn-warning text-black md:w-fit">
+          <button type="submit" className="btn btn-warning bg-warning text-black w-fit px-6 self-start">
             <Send className="w-4 h-4" />
             {t["contact.send"]}
           </button>
