@@ -4,7 +4,10 @@ import About from "./components/About";
 import Expérience from "./components/Expérience";
 import Projets from "./components/Projets";
 import Footer from "./components/Footer";
-import { useEffect } from "react";
+import Contact from "./components/Contact";
+import Christmas from "./components/Christmas";
+import { useEffect, useState } from "react";
+import type { Language } from "./lib/translations";
 import Aos from "aos";
 import "aos/dist/aos.css";
 
@@ -12,8 +15,10 @@ import "aos/dist/aos.css";
 // import Mes_projets from "./components/Mes_projets"
 
 export default function App() {
-    useEffect(() => {
-    Aos.init({ 
+  const [language, setLanguage] = useState<Language>("fr");
+
+  useEffect(() => {
+    Aos.init({
       duration: 1000,
       once: true,
       easing: 'ease-out-cubic'
@@ -23,9 +28,10 @@ export default function App() {
   return (
     <div>
       <div className="p-5 md:px-[15%]">
-        <Navbar />
-        <Home />
+        <Navbar language={language} setLanguage={setLanguage} />
+        <Home language={language} />
       </div>
+      <Christmas />
       <div>
         <About />
       </div>
@@ -34,6 +40,7 @@ export default function App() {
         <Expérience />
         <Projets />
       </div>
+      <Contact language={language} />
       <div>
         <Footer />
       </div>

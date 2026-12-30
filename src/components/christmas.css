@@ -1,0 +1,335 @@
+/* ---------- Full page snow ---------- */
+.snow__flake {
+  position: absolute;
+  top: -10%;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(110vh) translateX(40px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Full page lights ----------
+   These sit behind the navbar (the navbar has its own lights). */
+.lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  pointer-events: none;
+}
+
+.lights span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: blink 1.2s infinite alternate;
+  box-shadow: 0 0 10px currentColor, 0 0 4px currentColor;
+}
+
+.lights span:nth-child(1) { color: #ef4444; }
+.lights span:nth-child(2) { color: #22c55e; }
+.lights span:nth-child(3) { color: #eab308; }
+.lights span:nth-child(4) { color: #3b82f6; }
+.lights span:nth-child(5) { color: #ec4899; }
+.lights span:nth-child(6) { color: #ef4444; }
+
+@keyframes blink {
+  from { opacity: 0.15; }
+  to { opacity: 1; }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* ---------- Full page wreath ---------- */
+.wreath {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  width: 70px;
+  height: 70px;
+  animation: spin 24s linear infinite;
+}
+
+.wreath__dot {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid #b91c1c;
+  background: radial-gradient(circle at 30% 30%, #f87171, #991b1b);
+}
+
+.wreath__dot--one { top: 2px; left: 2px; }
+.wreath__dot--two { top: 2px; right: 2px; }
+.wreath__dot--three { bottom: 2px; left: 50%; margin-left: -13px; }
+
+.wreath__bow {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 18px;
+  background: #dc2626;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Full page tree ----------
+   This is the full page decoration. It sits behind the navbar. */
+.pine {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.pine__star {
+  color: #eab308;
+  font-size: 26px;
+  margin-bottom: -6px;
+  animation: twinkle 1.2s infinite alternate;
+}
+
+.pine__trunk {
+  width: 16px;
+  height: 130px;
+  background: #92400e;
+  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+}
+
+/* ---------- Navbar decoration ---------- */
+.nav-christmas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Warm white light string along the top of the navbar */
+.nav-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+}
+
+.nav-lights span {
+  position: absolute;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  transform: translateX(-50%);
+  animation: navBlink 1.8s ease-in-out infinite alternate;
+  box-shadow: 0 0 8px currentColor, 0 0 2px currentColor;
+}
+
+@keyframes navBlink {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+/* Small tree on the right */
+.nav-tree {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 74px;
+  height: 96px;
+}
+
+.nav-tree__branches {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin-left: -16px;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 22px solid #1f4d3a;
+  background:
+    radial-gradient(circle 2px at 4px 3px, #d4555a, transparent 70%),
+    radial-gradient(circle 2px at 14px 10px, #d4555a, transparent 70%),
+    radial-gradient(circle 2px at 6px 16px, #d4555a, transparent 70%),
+    linear-gradient(180deg, #2d6b52, #1f4d3a);
+  background-repeat: no-repeat;
+  background-size: 24px 24px, 22px 22px, 20px 20px, 100% 100%;
+}
+
+.nav-tree__branches::before,
+.nav-tree__branches::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  border-style: solid;
+  border-color: transparent transparent #2d6b52 transparent;
+}
+
+.nav-tree__branches::before {
+  top: 12px;
+  border-width: 0 18px 22px;
+  margin-left: -18px;
+}
+
+.nav-tree__branches::after {
+  top: 26px;
+  border-width: 0 24px 28px;
+  margin-left: -24px;
+}
+
+.nav-tree__star {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #f3d98b;
+  text-shadow: 0 0 6px rgba(243, 217, 139, 0.8);
+  animation: navTwinkle 2s ease-in-out infinite alternate;
+}
+
+.nav-tree__flame {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffd9a0;
+  filter: drop-shadow(0 0 4px rgba(255, 214, 140, 0.9));
+  animation: navFlicker 1.4s ease-in-out infinite alternate;
+}
+
+.nav-tree__flame svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nav-tree__flame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 14px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 20%, #fff4d6, #f3d98b 60%, transparent 70%);
+  filter: blur(1px);
+}
+
+.nav-tree__trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 26px;
+  background: linear-gradient(#b98b5e, #8a6542);
+}
+
+/* Wool blanket under the tree */
+.nav-tree::before {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86px;
+  height: 12px;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(255,255,255,0.4) 5px 6px, transparent 6px 14px),
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(31,77,58,0.35) 4px 5px, transparent 5px 12px),
+    #f2ede4;
+  opacity: 0.95;
+}
+
+@keyframes navTwinkle {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@keyframes navFlicker {
+  from { opacity: 0.8; transform: translateX(-50%) scale(0.96); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.04); }
+}
+
+@media (max-width: 768px) {
+  .nav-tree {
+    top: 2px;
+    right: 4px;
+    width: 52px;
+    height: 70px;
+  }
+  .nav-tree__branches {
+    margin-left: -12px;
+    border-left-width: 12px;
+    border-right-width: 12px;
+    border-top-width: 18px;
+  }
+  .nav-tree__branches::before {
+    border-width: 0 14px 18px;
+    margin-left: -14px;
+  }
+  .nav-tree__branches::after {
+    border-width: 0 18px 22px;
+    margin-left: -18px;
+  }
+  .nav-tree__trunk {
+    height: 18px;
+    width: 8px;
+  }
+  .nav-tree__flame {
+    bottom: 28px;
+  }
+  .nav-tree__flame svg {
+    width: 11px;
+    height: 11px;
+  }
+  .nav-tree::before {
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-lights span,
+  .nav-tree__star,
+  .nav-tree__flame {
+    animation: none;
+  }
+}
